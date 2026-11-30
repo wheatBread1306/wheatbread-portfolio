@@ -1,0 +1,13 @@
+{
+  "order": 3,
+  "name": "DeckFilter",
+  "pageTitle": "DeckFilter",
+  "metaDescription": "DeckFilter is a simple and intuitive filter plugin inspired by the feel of a DJ controller. It features a single large knob for dynamic filtering effects, designed with a bold and minimalist aesthetic.",
+  "descJa": "DJコントローラーの操作感にインスパイアされた、シンプルで直感的なフィルタープラグイン。",
+  "descEn": "A simple and intuitive filter plugin inspired by the feel of a DJ controller.",
+  "thumbnail": "/assets/DeckFilter.png",
+  "thumbnailAlt": "DeckFilter Thumbnail",
+  "links": [
+    { "kind": "gumroad", "href": "https://wheatbread.gumroad.com/l/deck_filter" }
+  ]
+}

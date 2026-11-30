@@ -1,0 +1,13 @@
+{
+  "order": 2,
+  "name": "Cathode Drift.",
+  "pageTitle": "Cathode Drift.",
+  "metaDescription": "Cathode Drift is a plugin that emulates the sound of vintage tube amplifiers, offering a warm and rich tonal character. It features a simple interface with controls for drive, tone, and output level, allowing users to easily add analog-style saturation and warmth to their audio tracks.",
+  "descJa": "左右のチャンネルに独立したDCオフセットを適用したディストーションプラグイン。",
+  "descEn": "A custom distortion plugin that applies independent DC offsets to the left and right channels, processing the signal through a tanh soft clipper and a high-pass filter.",
+  "thumbnail": "/assets/Cathode_Drift.png",
+  "thumbnailAlt": "Cathode Drift Thumbnail",
+  "links": [
+    { "kind": "gumroad", "href": "https://wheatbread.gumroad.com/l/cathode_drift" }
+  ]
+}

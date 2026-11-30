@@ -1,0 +1,36 @@
+---
+import '../../styles/blog.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostTags from '../../components/PostTags.astro';
+import { getSortedPosts, formatDate } from '../../lib/posts';
+
+const posts = await getSortedPosts();
+---
+
+<BaseLayout title="Blog | wheatBread1306" description="wheatBread1306 — Audio plugin development blog.">
+  <main style="padding-top: 6rem;">
+    <div class="container">
+      <h1 class="section-title tl" data-ja="ブログ" data-en="Blog">Blog</h1>
+      <div class="post-list">
+        {posts.length === 0 && (
+          <p class="post-card-desc tl" data-ja="まだ記事はありません。" data-en="No posts yet.">No posts yet.</p>
+        )}
+        {posts.map((post) => {
+          const titleEn = post.data.title_en ?? post.data.title;
+          const descEn = post.data.description_en ?? post.data.description;
+          const date = formatDate(post.data.date);
+          return (
+            <a href={`/blog/${post.id}/`} class="post-card">
+              <div class="post-card-meta">
+                <time datetime={date}>{date}</time>
+                <PostTags tags={post.data.tags} />
+              </div>
+              <h2 class="post-card-title tl" data-ja={post.data.title} data-en={titleEn}>{titleEn}</h2>
+              <p class="post-card-desc tl" data-ja={post.data.description} data-en={descEn}>{descEn}</p>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

@@ -5,7 +5,7 @@ Welcome to the source code of my personal portfolio website!
 🌐 **Live Demo:** [https://wheatbread.dev/](https://wheatbread.dev/)
 
 ## Overview
-This is a single-page, responsive, dark-themed portfolio website designed to showcase my projects, particularly audio plugins developed using the C++ JUCE framework. 
+This is a responsive, dark-themed portfolio website built with [Astro](https://astro.build/), designed to showcase my projects, particularly audio plugins developed using the C++ JUCE framework. 
 
 The site focuses on a minimalist aesthetic with smooth interactions, featuring a custom interactive wave animation in the background and a seamless language toggle between English and Japanese.
 
@@ -14,16 +14,34 @@ The site focuses on a minimalist aesthetic with smooth interactions, featuring a
 - **Interactive Canvas Animation:** A custom dynamic wave background implemented using HTML5 Canvas.
 - **Bilingual Support:** Seamless toggling between English (Default) and Japanese using vanilla JavaScript.
 - **Responsive Layout:** Optimized for both desktop and mobile viewing.
-- **Zero Dependencies:** Built entirely with raw HTML, CSS, and Vanilla JavaScript. No heavy frameworks.
+- **Static Output, Zero Runtime Dependencies:** Astro generates plain static HTML at build time. The only client-side JavaScript is a small vanilla script.
 
 ## Project Structure
-- `index.html` - The main entry point containing the site structure.
-- `css/style.css` - Custom styling and CSS variables for the dark theme.
-- `js/script.js` - Logic for the language toggle and the wave canvas animation.
-- `assets/` - Images, thumbnails, and the site favicon.
-- `build.py` - Python script for build blog article.
-- `posts/` - Raw blog article markdown.
-- `Blog/` - Built blog HTML.
+- `src/pages/` - Pages. `index.astro` is the top page, `works/` holds the project pages, `blog/` renders the blog.
+- `src/layouts/BaseLayout.astro` - Shared `<head>`, header, footer and script.
+- `src/components/` - Header, footer, work card and post tags.
+- `src/content/works/` - One JSON file per work. The top page's Works cards are generated from these.
+- `src/content/blog/` - Blog posts. Add a folder with an `index.md` (and its images) to publish a post.
+- `src/styles/` - `style.css` for the site and `blog.css` for the blog.
+- `public/` - Files served as-is: `js/script.js` (language toggle, mobile menu, wave animation) and `assets/`.
+
+## Development
+- `npm install` - Install dependencies.
+- `npm run dev` - Start the local dev server.
+- `npm run build` - Output the static site to `dist/`.
+- `npm run preview` - Serve `dist/` locally.
+
+### Blog post frontmatter
+```md
+---
+title: 日本語タイトル
+title_en: English title
+date: 2026-12-01
+tags: JUCE, C++
+description: 日本語の説明
+description_en: English description
+---
+```
 
 ## Author
 **wheatBread1306**
@@ -33,4 +51,4 @@ The site focuses on a minimalist aesthetic with smooth interactions, featuring a
 
 ---
 
-*This site is hosted via Cloudflare Pages.*
+*This site is built with `npm run build` and deployed to Cloudflare Workers (static assets from `dist/`).*
