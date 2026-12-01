@@ -1,54 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BrickBreakerVST | wheatBread1306</title>
-  <meta name="description" content="BrickBreakerVST is a fun and interactive audio plugin that turns your music into a game. Inspired by the classic brick-breaking arcade games, this plugin allows you to control a paddle to bounce a ball and break bricks, all while generating unique audio effects based on your gameplay. It's a creative way to add an element of playfulness to your music production process.">
+const work = await getEntry('works', 'BrickBreakerVST');
+---
 
-  <link rel="icon" type="image/jpeg" href="../../assets/ICON.jpg">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
-    rel="stylesheet">
-
-  <link rel="stylesheet" href="../../css/style.css">
-</head>
-
-<body>
-
-  <!-- Navigation -->
-  <header>
-    <div class="container">
-      <nav>
-        <a href="../../index.html" class="logo">wheatBread1306.</a>
-        <div class="nav-group">
-          <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-controls="nav-menu" aria-expanded="false">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-          </button>
-          <div class="nav-menu" id="nav-menu">
-            <div class="nav-links">
-              <a href="../../index.html#about" class="tl" data-ja="アバウト" data-en="About">About</a>
-              <a href="../../index.html#tech" class="tl" data-ja="技術" data-en="Tech">Tech</a>
-              <a href="../../index.html#works" class="tl" data-ja="ワークス" data-en="Works">Works</a>
-              <a href="../../blog/" class="tl" data-ja="ブログ" data-en="Blog">Blog</a>
-            </div>
-            <button class="lang-toggle" onclick="toggleLanguage()" aria-label="Toggle language">
-              <span id="lang-ja">JA</span><span>/</span><span id="lang-en" class="active">EN</span>
-            </button>
-          </div>
-        </div>
-      </nav>
-    </div>
-  </header>
-
+<BaseLayout title={`${work.data.pageTitle} | wheatBread1306`} description={work.data.metaDescription}>
   <main>
-    <!-- Hero Section -->
     <section id="hero" class="hero">
       <canvas id="waveCanvas" class="wave-canvas"></canvas>
       <div class="container hero-content">
@@ -61,7 +19,7 @@
           thread synchronization.
         </p>
         <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-          <a href="../../index.html#works" class="btn tl" data-ja="← ワークスへ戻る" data-en="← Back to Works">← Back to
+          <a href="/#works" class="btn tl" data-ja="← ワークスへ戻る" data-en="← Back to Works">← Back to
             Works</a>
           <a href="https://github.com/wheatBread1306/BrickBreakerVST" target="_blank" rel="noopener noreferrer"
             class="btn btn-outline">
@@ -82,10 +40,9 @@
       </div>
     </section>
 
-    <!-- Project Details Section -->
     <section id="details" style="padding: 4rem 0;">
       <div class="container" style="max-width: 800px; margin: 0 auto; line-height: 1.8; color: var(--text-muted);">
-        <img src="../../assets/BrickBreaker.gif" alt="BrickBreakerVST"
+        <img src="/assets/BrickBreaker.gif" alt="BrickBreakerVST"
           style="max-width: 50%; width: 100%; display: block; margin: 0 auto 2rem; border-radius: 12px;">
         <h2 class="tl" data-ja="プロジェクト概要" data-en="Project Overview"
           style="color: var(--text-main); margin-bottom: 1rem;">Project Overview</h2>
@@ -122,14 +79,4 @@
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="container">
-      <p>&copy; 2026 wheatBread1306. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <script src="../../js/script.js"></script>
-</body>
-
-</html>
+</BaseLayout>

@@ -1,0 +1,14 @@
+{
+  "order": 1,
+  "name": "BrickBreakerVST",
+  "pageTitle": "BrickBreakerVST",
+  "metaDescription": "BrickBreakerVST is a fun and interactive audio plugin that turns your music into a game. Inspired by the classic brick-breaking arcade games, this plugin allows you to control a paddle to bounce a ball and break bricks, all while generating unique audio effects based on your gameplay. It's a creative way to add an element of playfulness to your music production process.",
+  "descJa": "MIDIキーボードのピッチベンドで操作する、ブロック崩しゲームVSTプラグイン。JUCEを利用し、オーディオ処理とUI描画間のロックフリー同期を実現。",
+  "descEn": "A Breakout-style game implemented as a VST3 audio plugin, controlled via MIDI Pitch Wheel. Features lock-free thread synchronization.",
+  "thumbnail": "/assets/BrickBreakerVST.png",
+  "thumbnailAlt": "BrickBreakerVST Thumbnail",
+  "links": [
+    { "kind": "github", "href": "https://github.com/wheatBread1306/BrickBreakerVST" },
+    { "kind": "releases", "href": "https://github.com/wheatBread1306/BrickBreakerVST/releases" }
+  ]
+}

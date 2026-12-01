@@ -1,0 +1,43 @@
+---
+import '../../styles/blog.css';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostTags from '../../components/PostTags.astro';
+import { getSortedPosts, formatDate } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const titleEn = post.data.title_en ?? post.data.title;
+const descEn = post.data.description_en ?? post.data.description;
+const date = formatDate(post.data.date);
+---
+
+<BaseLayout
+  title={`${titleEn} | wheatBread1306`}
+  titleJa={`${post.data.title} | wheatBread1306`}
+  description={descEn}
+  ogTitle={titleEn}
+>
+  <main class="blog-post-main">
+    <div class="container blog-container">
+      <a href="/blog/" class="blog-back tl" data-ja="← ブログ一覧" data-en="← Back to Blog">← Back to Blog</a>
+      <article>
+        <div class="post-header">
+          <div class="post-meta">
+            <time datetime={date}>{date}</time>
+            <PostTags tags={post.data.tags} />
+          </div>
+          <h1 class="post-title tl" data-ja={post.data.title} data-en={titleEn}>{titleEn}</h1>
+        </div>
+        <div class="post-body">
+          <Content />
+        </div>
+      </article>
+    </div>
+  </main>
+</BaseLayout>

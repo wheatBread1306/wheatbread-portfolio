@@ -1,0 +1,14 @@
+{
+  "order": 4,
+  "name": "Dispenser",
+  "pageTitle": "DISPENSER",
+  "metaDescription": "DISPENSER is a clone of Kilohearts Disperser focused on SIMD optimization, running up to 64 TPT state-variable filter states in parallel with AVX2 vectorization and a stereo 'Drift' parameter.",
+  "descJa": "Kilohearts Disperserのクローンプラグイン。",
+  "descEn": "A clone of Kilohearts Disperser.",
+  "thumbnail": "/assets/Dispenser.png",
+  "thumbnailAlt": "Dispenser Thumbnail",
+  "links": [
+    { "kind": "github", "href": "https://github.com/wheatBread1306/Dispenser" },
+    { "kind": "releases", "href": "https://github.com/wheatBread1306/Dispenser/releases" }
+  ]
+}

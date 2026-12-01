@@ -16,17 +16,17 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Create assets directory
-        run: mkdir -p assets
+        run: mkdir -p public/assets
 
       - name: Download contribution SVG
         run: |
-          curl -s "https://ghchart.rshah.org/wheatBread1306" -o assets/github-chart.svg
+          curl -s "https://ghchart.rshah.org/wheatBread1306" -o public/assets/github-chart.svg
 
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/github-chart.svg
+          git add public/assets/github-chart.svg
           if git diff --staged --quiet; then
             echo "No changes in chart"
           else
