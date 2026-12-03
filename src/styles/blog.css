@@ -154,6 +154,30 @@
   white-space: pre-line;
 }
 
+.post-body details {
+  margin: 0.5rem 0 1.25rem;
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  border-left: 2px solid var(--border-color);
+}
+
+.post-body summary {
+  cursor: pointer;
+  color: var(--text-secondary, #888);
+  font-weight: 500;
+}
+
+.post-body details[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+.post-body details > ol {
+  margin-bottom: 0;
+}
+
+.post-body details li:last-child {
+  margin-bottom: 0;
+}
+
 .post-body ul,
 .post-body ol {
   margin: 0 0 1.25rem 1.5rem;
