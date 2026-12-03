@@ -8,9 +8,10 @@ interface Props {
   titleJa?: string;
   description?: string;
   ogTitle?: string;
+  ogImage?: string;
 }
 
-const { title, titleJa, description, ogTitle } = Astro.props;
+const { title, titleJa, description, ogTitle, ogImage } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -24,6 +25,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {ogTitle && <meta property="og:title" content={ogTitle}>}
     {ogTitle && description && <meta property="og:description" content={description}>}
     {ogTitle && <meta property="og:url" content={canonical.href}>}
+    {ogImage && <meta property="og:image" content={ogImage}>}
     <link rel="icon" type="image/jpeg" href="/assets/ICON.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

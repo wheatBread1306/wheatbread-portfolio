@@ -38,6 +38,7 @@ const blog = defineCollection({
       .transform((s) => s.split(',').map((t) => t.trim()).filter(Boolean)),
     description: z.string().default(''),
     description_en: z.string().optional(),
+    og_image: z.string().optional(),
   }),
 });
 

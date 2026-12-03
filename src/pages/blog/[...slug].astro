@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostTags from '../../components/PostTags.astro';
 import { getSortedPosts, formatDate } from '../../lib/posts';
+import { getPostImageUrl } from '../../lib/post-images';
 
 export async function getStaticPaths() {
   const posts = await getSortedPosts();
@@ -15,6 +16,7 @@ const { Content } = await render(post);
 const titleEn = post.data.title_en ?? post.data.title;
 const descEn = post.data.description_en ?? post.data.description;
 const date = formatDate(post.data.date);
+const ogImage = await getPostImageUrl(post, Astro.site);
 ---
 
 <BaseLayout
@@ -22,6 +24,7 @@ const date = formatDate(post.data.date);
   titleJa={`${post.data.title} | wheatBread1306`}
   description={descEn}
   ogTitle={titleEn}
+  ogImage={ogImage}
 >
   <main class="blog-post-main">
     <div class="container blog-container">

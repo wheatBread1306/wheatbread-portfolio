@@ -5,6 +5,7 @@ date: 2026-12-02
 tags: C++, Win32, Tailscale, Muse, AI
 description: C++とWin32 APIでデスクトップマスコットを作り、Tailscale経由でMetaのAI「Muse」から喋らせられるようにした。設計の大半はMuseが決めた。
 description_en: I built a desktop mascot with C++ and the Win32 API, and made it speak on request from Muse, Meta's AI, over Tailscale. Most of the design was decided by Muse.
+og_image: ./JollyOnDesk.png
 ---
 
 ## 目次

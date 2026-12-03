@@ -40,8 +40,11 @@ date: 2026-12-01
 tags: JUCE, C++
 description: 日本語の説明
 description_en: English description
+og_image: ./thumbnail.png
 ---
 ```
+
+`og_image` is optional. When omitted, the first image in the post body is used for the OGP image and the blog list thumbnail.
 
 ## Author
 **wheatBread1306**
