@@ -26,6 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {ogTitle && description && <meta property="og:description" content={description}>}
     {ogTitle && <meta property="og:url" content={canonical.href}>}
     {ogImage && <meta property="og:image" content={ogImage}>}
+    {ogTitle && <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'}>}
     <link rel="icon" type="image/jpeg" href="/assets/ICON.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
