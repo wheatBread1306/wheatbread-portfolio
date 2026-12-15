@@ -8,10 +8,10 @@ description_en: A nonlinearity is placed in the damping path of an SVF, and the 
 og_image: ./oberheim-dual-manual-8voice-sem-units.jpg
 ---
 
-## 目次
-
 <iframe src="https://devhub.c.fun.ac.jp/advent-calendars/119028989787373568/embed" width="100%" height="720" style="border:0" loading="lazy"></iframe>
 この記事は、 [FUN Advent Calendar 2026 Part1](https://devhub.c.fun.ac.jp/advent-calendars/119028989787373568) 8日目の記事です。
+
+## 目次
 
 ## はじめに
 

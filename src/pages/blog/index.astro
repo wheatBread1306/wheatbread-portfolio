@@ -9,7 +9,7 @@ const posts = await getSortedPosts();
 const postsWithImages = await Promise.all(
   posts.map(async (post) => ({
     post,
-    image: await getPostImageUrl(post, Astro.site),
+    image: await getPostImageUrl(post),
   })),
 );
 ---
