@@ -9,12 +9,11 @@ const blogImages = import.meta.glob<ImageMetadata>(
   { eager: true, import: 'default' },
 );
 
-export async function getPostImageUrl(post: BlogPost, site: URL | undefined) {
+export async function getPostImageUrl(post: BlogPost, site?: URL) {
   const imagePath = post.data.og_image ?? post.rendered?.metadata?.imagePaths[0];
   if (!imagePath) return undefined;
-  if (!site) throw new Error('Astro.site must be configured to render blog image URLs.');
   if (/^https?:\/\//i.test(imagePath)) return imagePath;
-  if (imagePath.startsWith('/')) return new URL(imagePath, site).href;
+  if (imagePath.startsWith('/')) return site ? new URL(imagePath, site).href : imagePath;
 
   const filePath = (post.filePath ?? `src/content/blog/${post.id}/index.md`).replace(/\\/g, '/');
   const directory = filePath.slice(0, filePath.lastIndexOf('/'));
@@ -26,5 +25,5 @@ export async function getPostImageUrl(post: BlogPost, site: URL | undefined) {
   }
 
   const optimizedImage = await getImage({ src: resolvedImage, width: 1200 });
-  return new URL(optimizedImage.src, site).href;
+  return site ? new URL(optimizedImage.src, site).href : optimizedImage.src;
 }

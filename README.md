@@ -46,6 +46,8 @@ og_image: ./thumbnail.png
 
 `og_image` is optional. When omitted, the first image in the post body is used for the OGP image and the blog list thumbnail.
 
+Blog post math uses KaTeX. Write inline math as `$E = mc^2$` and display math between `$$` delimiters.
+
 ## Author
 **wheatBread1306**
 - Computer Science student at Future University Hakodate.
