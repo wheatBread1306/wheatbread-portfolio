@@ -132,64 +132,27 @@ const totalJa = `過去1年間で ${total.toLocaleString('ja-JP')} 件のコン�
   </div>
 
   {items.length > 0 && (
-    <div class="activity-cards">
+    <ul class="activity-list">
       {items.map((item) => {
         const formatted = formatDateUtc(item.date);
         const isRelease = item.kind === 'release';
         return (
-          <article class="activity-card">
-            <div class="activity-card-meta">
-              <div class="activity-card-badges">
-                <span
-                  class={`activity-badge ${isRelease ? 'activity-badge-release' : 'activity-badge-repo'} tl`}
-                  data-ja={isRelease ? 'リリース' : 'リポジトリ'}
-                  data-en={isRelease ? 'Release' : 'Repository'}
-                >
-                  {isRelease ? 'Release' : 'Repository'}
-                </span>
-                {item.tag && <span class="activity-tag">{item.tag}</span>}
-              </div>
-              <time
-                datetime={item.date}
-                class="activity-date tl"
-                data-ja={formatted.ja}
-                data-en={formatted.en}
-              >
+          <li>
+            <a href={item.url} class="activity-row" target="_blank" rel="noopener noreferrer">
+              <time datetime={item.date} class="activity-date tl" data-ja={formatted.ja} data-en={formatted.en}>
                 {formatted.en}
               </time>
-            </div>
-            <h3 class="activity-card-title">{item.name}</h3>
-            {item.description ? (
-              <p class="activity-card-desc">{item.description}</p>
-            ) : (
-              <p
-                class="activity-card-desc activity-card-desc-empty tl"
-                data-ja="説明はありません。"
-                data-en="No description provided."
-              >
-                No description provided.
-              </p>
-            )}
-            <a
-              href={item.url}
-              class="card-link activity-card-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M14 3h7v7h-2V6.41l-8.29 8.3-1.42-1.42L17.59 5H14V3zM5 5h5v2H5v12h12v-5h2v7H3V3h9v2H5v14z" />
-              </svg>
-              <span
-                class="tl"
-                data-ja={isRelease ? 'リリースを見る' : 'リポジトリを見る'}
-                data-en={isRelease ? 'View Release' : 'View Repository'}
-              >
-                {isRelease ? 'View Release' : 'View Repository'}
+              <span class="activity-name">{item.name}</span>
+              <span class="activity-kind">
+                <span class="tl" data-ja={isRelease ? 'リリース' : 'リポジトリ'} data-en={isRelease ? 'Release' : 'Repository'}>
+                  {isRelease ? 'Release' : 'Repository'}
+                </span>
+                {item.tag && ` ${item.tag}`}
               </span>
             </a>
-          </article>
+          </li>
         );
       })}
-    </div>
+    </ul>
   )}
 </div>
