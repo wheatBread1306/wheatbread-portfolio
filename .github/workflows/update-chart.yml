@@ -15,21 +15,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Create assets directory
-        run: mkdir -p public/assets
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
-      - name: Download contribution SVG
-        run: |
-          curl -s "https://ghchart.rshah.org/wheatBread1306" -o public/assets/github-chart.svg
+      - name: Update GitHub activity data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-activity.mjs
 
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/assets/github-chart.svg
+          git add src/data/activity.json
           if git diff --staged --quiet; then
-            echo "No changes in chart"
+            echo "No changes in activity"
           else
-            git commit -m "chore: update github contribution chart [skip ci]"
+            git commit -m "chore: update github activity [skip ci]"
             git push
           fi

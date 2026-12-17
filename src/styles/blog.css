@@ -51,7 +51,7 @@
 .post-card-meta time {
   font-size: 0.8rem;
   color: var(--text-secondary, #888);
-  font-family: 'Inter', sans-serif;
+  font-family: 'IBM Plex Sans', 'IBM Plex Sans JP', sans-serif;
 }
 
 .post-card-title {
@@ -82,7 +82,7 @@
   border: 1px solid var(--border-color);
   border-radius: 99px;
   color: var(--text-secondary, #888);
-  font-family: 'Inter', sans-serif;
+  font-family: 'IBM Plex Sans', 'IBM Plex Sans JP', sans-serif;
   letter-spacing: 0.02em;
 }
 
@@ -125,7 +125,7 @@
 .post-meta time {
   font-size: 0.8rem;
   color: var(--text-secondary, #888);
-  font-family: 'Inter', sans-serif;
+  font-family: 'IBM Plex Sans', 'IBM Plex Sans JP', sans-serif;
 }
 
 .post-title {

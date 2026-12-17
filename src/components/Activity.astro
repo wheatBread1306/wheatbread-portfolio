@@ -1,0 +1,195 @@
+---
+import activityData from '../data/activity.json';
+
+interface ContributionDay {
+  date: string;
+  count: number;
+  level: number;
+}
+
+interface ActivityItem {
+  kind: 'release' | 'repo';
+  name: string;
+  tag: string | null;
+  date: string;
+  description: string;
+  url: string;
+}
+
+interface ActivityData {
+  total: number;
+  weeks: ContributionDay[][];
+  items: ActivityItem[];
+}
+
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS_JA = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+
+const data = activityData as ActivityData;
+const weeks = Array.isArray(data.weeks) ? data.weeks : [];
+const items = Array.isArray(data.items) ? data.items.slice(0, 3) : [];
+const total = typeof data.total === 'number' ? data.total : 0;
+
+const mobileVisibleWeeks = 20;
+const mobileStartIndex = Math.max(0, weeks.length - mobileVisibleWeeks);
+
+let lastMonth = -1;
+const monthLabels = weeks.map((week, index) => {
+  const firstDay = week[0];
+  if (!firstDay) return null;
+  const month = new Date(`${firstDay.date}T00:00:00Z`).getUTCMonth();
+  if (month !== lastMonth) {
+    lastMonth = month;
+    if (index >= weeks.length - 2) return null;
+    if (index === 0 && weeks[1]?.[0]) {
+      const nextMonth = new Date(`${weeks[1][0].date}T00:00:00Z`).getUTCMonth();
+      if (nextMonth !== month) return null;
+    }
+    return { en: MONTHS_EN[month], ja: MONTHS_JA[month] };
+  }
+  return null;
+});
+
+function getUtcDayOfWeek(dateStr: string) {
+  return new Date(`${dateStr}T00:00:00Z`).getUTCDay();
+}
+
+function formatDateUtc(iso: string) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) {
+    return { en: iso, ja: iso };
+  }
+  const year = d.getUTCFullYear();
+  const month = d.getUTCMonth();
+  const day = d.getUTCDate();
+  return {
+    en: `${MONTHS_EN[month]} ${day}, ${year}`,
+    ja: `${year}年${month + 1}月${day}日`,
+  };
+}
+
+const totalEn = `${total.toLocaleString('en-US')} ${total === 1 ? 'contribution' : 'contributions'} in the last year`;
+const totalJa = `過去1年間で ${total.toLocaleString('ja-JP')} 件のコントリビューション`;
+---
+
+<div class="activity-stack">
+  <div class="activity-panel">
+    {weeks.length > 0 ? (
+      <div class="activity-calendar">
+        <div class="activity-months-row">
+          <div class="activity-months">
+            {monthLabels.map((label, index) => (
+              <div class={`activity-month-slot${index < mobileStartIndex ? ' activity-week-old' : ''}`}>
+                {label && (
+                  <span class="activity-month-label tl" data-ja={label.ja} data-en={label.en}>{label.en}</span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="activity-grid-wrap">
+          <div class="activity-weekdays" aria-hidden="true">
+            <span class="activity-weekday tl" style="grid-row: 2;" data-ja="月" data-en="Mon">Mon</span>
+            <span class="activity-weekday tl" style="grid-row: 4;" data-ja="水" data-en="Wed">Wed</span>
+            <span class="activity-weekday tl" style="grid-row: 6;" data-ja="金" data-en="Fri">Fri</span>
+          </div>
+          <div class="activity-weeks">
+            {weeks.map((week, index) => (
+              <div class={`activity-week${index < mobileStartIndex ? ' activity-week-old' : ''}`}>
+                {week.map((day) => {
+                  const level = Math.min(4, Math.max(0, day.level));
+                  const row = getUtcDayOfWeek(day.date) + 1;
+                  const tooltip = `${day.date}: ${day.count} ${day.count === 1 ? 'contribution' : 'contributions'}`;
+                  return (
+                    <span
+                      class={`activity-cell activity-level-${level}`}
+                      style={`grid-row: ${row};`}
+                      title={tooltip}
+                    />
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    ) : (
+      <p class="activity-empty tl" data-ja="コントリビューションデータはまだありません。" data-en="No contribution data yet.">No contribution data yet.</p>
+    )}
+
+    <div class="activity-panel-footer">
+      <span class="activity-total tl" data-ja={totalJa} data-en={totalEn}>{totalEn}</span>
+      <div class="activity-legend">
+        <span class="activity-legend-label tl" data-ja="少" data-en="Less">Less</span>
+        <span class="activity-legend-cell activity-level-0" aria-hidden="true"></span>
+        <span class="activity-legend-cell activity-level-1" aria-hidden="true"></span>
+        <span class="activity-legend-cell activity-level-2" aria-hidden="true"></span>
+        <span class="activity-legend-cell activity-level-3" aria-hidden="true"></span>
+        <span class="activity-legend-cell activity-level-4" aria-hidden="true"></span>
+        <span class="activity-legend-label tl" data-ja="多" data-en="More">More</span>
+      </div>
+    </div>
+  </div>
+
+  {items.length > 0 && (
+    <div class="activity-cards">
+      {items.map((item) => {
+        const formatted = formatDateUtc(item.date);
+        const isRelease = item.kind === 'release';
+        return (
+          <article class="activity-card">
+            <div class="activity-card-meta">
+              <div class="activity-card-badges">
+                <span
+                  class={`activity-badge ${isRelease ? 'activity-badge-release' : 'activity-badge-repo'} tl`}
+                  data-ja={isRelease ? 'リリース' : 'リポジトリ'}
+                  data-en={isRelease ? 'Release' : 'Repository'}
+                >
+                  {isRelease ? 'Release' : 'Repository'}
+                </span>
+                {item.tag && <span class="activity-tag">{item.tag}</span>}
+              </div>
+              <time
+                datetime={item.date}
+                class="activity-date tl"
+                data-ja={formatted.ja}
+                data-en={formatted.en}
+              >
+                {formatted.en}
+              </time>
+            </div>
+            <h3 class="activity-card-title">{item.name}</h3>
+            {item.description ? (
+              <p class="activity-card-desc">{item.description}</p>
+            ) : (
+              <p
+                class="activity-card-desc activity-card-desc-empty tl"
+                data-ja="説明はありません。"
+                data-en="No description provided."
+              >
+                No description provided.
+              </p>
+            )}
+            <a
+              href={item.url}
+              class="card-link activity-card-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 3h7v7h-2V6.41l-8.29 8.3-1.42-1.42L17.59 5H14V3zM5 5h5v2H5v12h12v-5h2v7H3V3h9v2H5v14z" />
+              </svg>
+              <span
+                class="tl"
+                data-ja={isRelease ? 'リリースを見る' : 'リポジトリを見る'}
+                data-en={isRelease ? 'View Release' : 'View Repository'}
+              >
+                {isRelease ? 'View Release' : 'View Repository'}
+              </span>
+            </a>
+          </article>
+        );
+      })}
+    </div>
+  )}
+</div>
