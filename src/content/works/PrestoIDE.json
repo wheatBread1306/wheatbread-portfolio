@@ -1,5 +1,5 @@
 {
-  "order": 5,
+  "order": 1,
   "name": "PrestoIDE",
   "pageTitle": "PrestoIDE",
   "metaDescription": "PrestoIDE is a small, fast Windows IDE built directly on the Win32 API. It is built around C/C++, with other languages added through plugins.",

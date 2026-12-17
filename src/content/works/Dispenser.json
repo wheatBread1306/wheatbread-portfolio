@@ -1,5 +1,5 @@
 {
-  "order": 4,
+  "order": 2,
   "name": "Dispenser",
   "pageTitle": "DISPENSER",
   "metaDescription": "DISPENSER is a clone of Kilohearts Disperser focused on SIMD optimization, running up to 64 TPT state-variable filter states in parallel with AVX2 vectorization and a stereo 'Drift' parameter.",
