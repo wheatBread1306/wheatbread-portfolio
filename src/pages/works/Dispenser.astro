@@ -10,14 +10,14 @@ const work = await getEntry('works', 'Dispenser');
     <section id="hero" class="hero">
         <canvas id="waveCanvas" class="wave-canvas"></canvas>
         <div class="container hero-content">
-            <span class="hero-greeting tl" data-ja="プロジェクトページ" data-en="Project Page">Project Page</span>
+            <span class="hero-greeting">Project Page</span>
             <h1 class="tl" data-ja="DISPENSER" data-en="DISPENSER">DISPENSER</h1>
             <p class="tl" style="color: var(--text-muted); margin-top: 1.5rem; font-size: 1.125rem;"
                 data-ja="Kilohearts Disperserのクローンプラグイン" data-en="A clone of Kilohearts Disperser.">
                 A clone of Kilohearts Disperser
             </p>
             <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-                <a href="/#works" class="btn tl" data-ja="← ワークスへ戻る" data-en="← Back to Works">← Back
+                <a href="/#works" class="btn">← Back
                     to
                     Works</a>
                 <a href="https://github.com/wheatBread1306/Dispenser" target="_blank" rel="noopener noreferrer"
@@ -34,7 +34,7 @@ const work = await getEntry('works', 'Dispenser');
                         <path
                             d="M14 3h7v7h-2V6.41l-8.29 8.3-1.42-1.42L17.59 5H14V3zM5 5h5v2H5v12h12v-5h2v7H3V3h9v2H5v14z" />
                     </svg>
-                    <span class="tl" data-ja="ダウンロード" data-en="Download">Download</span>
+                    <span>Download</span>
                 </a>
             </div>
         </div>
@@ -45,14 +45,14 @@ const work = await getEntry('works', 'Dispenser');
             style="max-width: 800px; margin: 0 auto; line-height: 1.8; color: var(--text-muted);">
             <img src="/assets/Dispenser.png" alt="DISPENSER"
                 style="max-width: 50%; width: 100%; display: block; margin: 0 auto 2rem; border-radius: 12px;">
-            <h2 class="tl" data-ja="プロジェクト概要" data-en="Project Overview"
+            <h2
                 style="color: var(--text-main); margin-bottom: 1rem;">Project Overview</h2>
             <p class="tl" data-ja="DISPENSER は、SIMD最適化に重点を置いたKilohearts Disperserのクローンプラグインです。"
                 data-en="DISPENSER is a clone plugin of Kilohearts Disperser that focuses on SIMD optimization."
                 style="margin-bottom: 1.5rem;">DISPENSER is a clone plugin of Kilohearts Disperser that focuses on
                 SIMD optimization.</p>
 
-            <h3 class="tl" data-ja="開発のきっかけ" data-en="Background"
+            <h3
                 style="color: var(--text-main); margin-bottom: 0.5rem; margin-top: 1.5rem; font-size: 1.25rem;">
                 Background</h3>
             <p class="tl" data-ja="後述するように、本来SIMD化がほぼ不可能であるIIRフィルタのSIMD化手法を思いついたので、試してみたいという理由で作りました。"
@@ -61,7 +61,7 @@ const work = await getEntry('works', 'Dispenser');
                 to apply SIMD (Single Instruction, Multiple Data) processing to IIR filters—something generally
                 considered nearly impossible—and wanted to test it out.</p>
 
-            <h3 class="tl" data-ja="技術的な挑戦" data-en="Technical Challenges"
+            <h3
                 style="color: var(--text-main); margin-bottom: 0.5rem; margin-top: 1.5rem; font-size: 1.25rem;">
                 Technical Challenges</h3>
 

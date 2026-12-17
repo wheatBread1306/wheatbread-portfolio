@@ -1,0 +1,14 @@
+{
+  "order": 5,
+  "name": "PrestoIDE",
+  "pageTitle": "PrestoIDE",
+  "metaDescription": "PrestoIDE is a small, fast Windows IDE built directly on the Win32 API. It is built around C/C++, with other languages added through plugins.",
+  "descJa": "Win32 APIを直接使って作った、軽くて速いWindows向けのC/C++ IDE。ほかの言語はプラグインで対応。",
+  "descEn": "A small, fast C/C++ IDE for Windows, built directly on the Win32 API. Other languages are added through plugins.",
+  "thumbnail": "/assets/PrestoIDE.png",
+  "thumbnailAlt": "PrestoIDE Thumbnail",
+  "links": [
+    { "kind": "github", "href": "https://github.com/wheatBread1306/PrestoIDE" },
+    { "kind": "releases", "href": "https://github.com/wheatBread1306/PrestoIDE/releases" }
+  ]
+}

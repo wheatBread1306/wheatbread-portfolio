@@ -22,8 +22,7 @@ interface ActivityData {
   items: ActivityItem[];
 }
 
-const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const MONTHS_JA = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const data = activityData as ActivityData;
 const weeks = Array.isArray(data.weeks) ? data.weeks : [];
@@ -45,7 +44,7 @@ const monthLabels = weeks.map((week, index) => {
       const nextMonth = new Date(`${weeks[1][0].date}T00:00:00Z`).getUTCMonth();
       if (nextMonth !== month) return null;
     }
-    return { en: MONTHS_EN[month], ja: MONTHS_JA[month] };
+    return MONTHS[month];
   }
   return null;
 });
@@ -57,19 +56,15 @@ function getUtcDayOfWeek(dateStr: string) {
 function formatDateUtc(iso: string) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) {
-    return { en: iso, ja: iso };
+    return iso;
   }
   const year = d.getUTCFullYear();
   const month = d.getUTCMonth();
   const day = d.getUTCDate();
-  return {
-    en: `${MONTHS_EN[month]} ${day}, ${year}`,
-    ja: `${year}年${month + 1}月${day}日`,
-  };
+  return `${MONTHS[month]} ${day}, ${year}`;
 }
 
-const totalEn = `${total.toLocaleString('en-US')} ${total === 1 ? 'contribution' : 'contributions'} in the last year`;
-const totalJa = `過去1年間で ${total.toLocaleString('ja-JP')} 件のコントリビューション`;
+const totalLabel = `${total.toLocaleString('en-US')} ${total === 1 ? 'contribution' : 'contributions'} in the last year`;
 ---
 
 <div class="activity-stack">
@@ -81,7 +76,7 @@ const totalJa = `過去1年間で ${total.toLocaleString('ja-JP')} 件のコン�
             {monthLabels.map((label, index) => (
               <div class={`activity-month-slot${index < mobileStartIndex ? ' activity-week-old' : ''}`}>
                 {label && (
-                  <span class="activity-month-label tl" data-ja={label.ja} data-en={label.en}>{label.en}</span>
+                  <span class="activity-month-label">{label}</span>
                 )}
               </div>
             ))}
@@ -89,9 +84,9 @@ const totalJa = `過去1年間で ${total.toLocaleString('ja-JP')} 件のコン�
         </div>
         <div class="activity-grid-wrap">
           <div class="activity-weekdays" aria-hidden="true">
-            <span class="activity-weekday tl" style="grid-row: 2;" data-ja="月" data-en="Mon">Mon</span>
-            <span class="activity-weekday tl" style="grid-row: 4;" data-ja="水" data-en="Wed">Wed</span>
-            <span class="activity-weekday tl" style="grid-row: 6;" data-ja="金" data-en="Fri">Fri</span>
+            <span class="activity-weekday" style="grid-row: 2;">Mon</span>
+            <span class="activity-weekday" style="grid-row: 4;">Wed</span>
+            <span class="activity-weekday" style="grid-row: 6;">Fri</span>
           </div>
           <div class="activity-weeks">
             {weeks.map((week, index) => (
@@ -118,15 +113,15 @@ const totalJa = `過去1年間で ${total.toLocaleString('ja-JP')} 件のコン�
     )}
 
     <div class="activity-panel-footer">
-      <span class="activity-total tl" data-ja={totalJa} data-en={totalEn}>{totalEn}</span>
+      <span class="activity-total">{totalLabel}</span>
       <div class="activity-legend">
-        <span class="activity-legend-label tl" data-ja="少" data-en="Less">Less</span>
+        <span class="activity-legend-label">Less</span>
         <span class="activity-legend-cell activity-level-0" aria-hidden="true"></span>
         <span class="activity-legend-cell activity-level-1" aria-hidden="true"></span>
         <span class="activity-legend-cell activity-level-2" aria-hidden="true"></span>
         <span class="activity-legend-cell activity-level-3" aria-hidden="true"></span>
         <span class="activity-legend-cell activity-level-4" aria-hidden="true"></span>
-        <span class="activity-legend-label tl" data-ja="多" data-en="More">More</span>
+        <span class="activity-legend-label">More</span>
       </div>
     </div>
   </div>
@@ -139,12 +134,12 @@ const totalJa = `過去1年間で ${total.toLocaleString('ja-JP')} 件のコン�
         return (
           <li>
             <a href={item.url} class="activity-row" target="_blank" rel="noopener noreferrer">
-              <time datetime={item.date} class="activity-date tl" data-ja={formatted.ja} data-en={formatted.en}>
-                {formatted.en}
+              <time datetime={item.date} class="activity-date">
+                {formatted}
               </time>
               <span class="activity-name">{item.name}</span>
               <span class="activity-kind">
-                <span class="tl" data-ja={isRelease ? 'リリース' : 'リポジトリ'} data-en={isRelease ? 'Release' : 'Repository'}>
+                <span>
                   {isRelease ? 'Release' : 'Repository'}
                 </span>
                 {item.tag && ` ${item.tag}`}

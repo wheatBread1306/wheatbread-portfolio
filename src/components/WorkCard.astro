@@ -10,9 +10,9 @@ const { name, descJa, descEn, thumbnail, thumbnailAlt, links } = work.data;
 const href = `/works/${work.id}/`;
 
 const linkMeta = {
-  github: { aria: 'GitHub Repository', ja: 'コード', en: 'Code' },
-  releases: { aria: 'Releases', ja: 'ダウンロード', en: 'Download' },
-  gumroad: { aria: 'Gumroad', ja: 'Gumroad', en: 'Gumroad' },
+  github: { aria: 'GitHub Repository', label: 'Code' },
+  releases: { aria: 'Releases', label: 'Download' },
+  gumroad: { aria: 'Gumroad', label: 'Gumroad' },
 };
 ---
 
@@ -44,7 +44,7 @@ const linkMeta = {
               <path d="M16 10a4 4 0 0 1-8 0"></path>
             </svg>
           )}
-          <span class="tl" data-ja={linkMeta[link.kind].ja} data-en={linkMeta[link.kind].en}>{linkMeta[link.kind].en}</span>
+          <span>{linkMeta[link.kind].label}</span>
         </a>
       ))}
     </div>

@@ -21,7 +21,7 @@ const works = (await getCollection('works')).sort((a, b) => a.data.order - b.dat
           A highly passionate first-year student at Future University Hakodate, developing audio plugins using the JUCE
           framework.</p>
         <div class="hero-actions">
-          <a href="#works" class="btn tl" data-ja="制作物を見る" data-en="View Works">View Works</a>
+          <a href="#works" class="btn">View Works</a>
           <a href="https://wheatbread.gumroad.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"
               stroke-linecap="round" stroke-linejoin="round">
@@ -47,7 +47,7 @@ const works = (await getCollection('works')).sort((a, b) => a.data.order - b.dat
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
               <polyline points="22,6 12,13 2,6"></polyline>
             </svg>
-            <span class="tl" data-ja="メール" data-en="Email">Email</span>
+            <span>Email</span>
           </a>
         </div>
       </div>
@@ -55,7 +55,7 @@ const works = (await getCollection('works')).sort((a, b) => a.data.order - b.dat
 
     <section id="about" class="about">
       <div class="container">
-        <h2 class="section-title tl" data-ja="アバウト" data-en="About Me">About Me</h2>
+        <h2 class="section-title">About Me</h2>
         <div class="about-content">
           <p class="about-text tl" data-ja="はこだて未来大学に通う1年生として、日々プログラミングと情報科学を学んでいます。"
             data-en="I'm a first-year student studying computer science at Future University Hakodate.">I'm a first-year
@@ -74,7 +74,7 @@ const works = (await getCollection('works')).sort((a, b) => a.data.order - b.dat
 
     <section id="tech" class="tech-stack">
       <div class="container">
-        <h2 class="section-title tl" data-ja="技術スタック" data-en="Tech Stack">Tech Stack</h2>
+        <h2 class="section-title">Tech Stack</h2>
         <div class="tech-grid">
 
           <div class="tech-card">
@@ -174,7 +174,7 @@ const works = (await getCollection('works')).sort((a, b) => a.data.order - b.dat
 
     <section id="works" class="works">
       <div class="container">
-        <h2 class="section-title tl" data-ja="ワークス" data-en="Selected Works">Selected Works</h2>
+        <h2 class="section-title">Selected Works</h2>
 
         <div class="works-grid">
           {works.map((work) => <WorkCard work={work} />)}
@@ -184,7 +184,7 @@ const works = (await getCollection('works')).sort((a, b) => a.data.order - b.dat
 
     <section id="activity" class="activity">
       <div class="container">
-        <h2 class="section-title tl" data-ja="アクティビティ" data-en="GitHub Activity">GitHub Activity</h2>
+        <h2 class="section-title">GitHub Activity</h2>
         <Activity />
       </div>
     </section>
