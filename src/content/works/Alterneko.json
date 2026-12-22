@@ -1,0 +1,16 @@
+{
+  "order": 2,
+  "category": "team",
+  "teamName": "mofumofu-step",
+  "event": "P2HACKS 2026 Pre-04",
+  "name": "Alterneko",
+  "pageTitle": "Alterneko",
+  "metaDescription": "Alterneko — P2HACKS 2026 Pre-04 project by mofumofu-step. Details coming soon.",
+  "descJa": "いつもの AI に、まだ知らない世界との出会いを。（詳細準備中）",
+  "descEn": "Introducing your everyday AI to a world it has yet to discover. (Details coming soon)",
+  "thumbnail": "/assets/Alterneko.jpg",
+  "thumbnailAlt": "Alterneko Thumbnail",
+  "links": [
+    { "kind": "github", "href": "https://github.com/mofumofupop/alterneko" }
+  ]
+}
