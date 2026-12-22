@@ -1,93 +1,68 @@
 ---
 import { getEntry } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkDetailLayout from '../../layouts/WorkDetailLayout.astro';
 
 const work = await getEntry('works', 'PrestoIDE');
 ---
 
-<BaseLayout title={`${work.data.pageTitle} | wheatBread1306`} description={work.data.metaDescription}>
-  <main>
-    <section id="hero" class="hero">
-        <canvas id="waveCanvas" class="wave-canvas"></canvas>
-        <div class="container hero-content">
-            <span class="hero-greeting">Project Page</span>
-            <h1 class="tl" data-ja="PrestoIDE" data-en="PrestoIDE">PrestoIDE</h1>
-            <p class="tl" style="color: var(--text-muted); margin-top: 1.5rem; font-size: 1.125rem;"
-                data-ja="Win32 APIを直接使って作った、軽くて速いWindows向けのIDE。"
-                data-en="A small, fast Windows IDE, built directly on the Win32 API.">
-                A small, fast Windows IDE, built directly on the Win32 API.
-            </p>
-            <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-                <a href="/#works" class="btn">← Back
-                    to
-                    Works</a>
-                <a href="https://github.com/wheatBread1306/PrestoIDE" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-outline">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                        <path
-                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                    </svg>
-                    GitHub
-                </a>
-                <a href="https://github.com/wheatBread1306/PrestoIDE/releases" target="_blank"
-                    rel="noopener noreferrer" class="btn btn-outline">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                        <path
-                            d="M14 3h7v7h-2V6.41l-8.29 8.3-1.42-1.42L17.59 5H14V3zM5 5h5v2H5v12h12v-5h2v7H3V3h9v2H5v14z" />
-                    </svg>
-                    <span>Download</span>
-                </a>
-                <a href="https://prestoide.wheatbread.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Website</a>
-            </div>
-        </div>
-    </section>
+<WorkDetailLayout
+  work={work}
+  heroDescJa="Win32 APIを直接使って作った、軽くて速いWindows向けのIDE。"
+  heroDescEn="A small, fast Windows IDE, built directly on the Win32 API."
+  detailImageCompact={false}
+  extraLinks={[{ label: 'Website', href: 'https://prestoide.wheatbread.dev/' }]}
+>
+  <h2>Project Overview</h2>
+  <p
+    class="tl"
+    data-ja="PrestoIDE は、Win32 APIを直接使って作ったWindows向けのIDEです。C/C++を中心に、ほかの言語もプラグインで開発できます。"
+    data-en="PrestoIDE is a Windows IDE built directly on the Win32 API. It is built around C/C++, with other languages added through plugins."
+  >
+    PrestoIDE is a Windows IDE built directly on the Win32 API. It is built around C/C++, with other languages added through plugins.
+  </p>
 
-    <section id="details" style="padding: 4rem 0;">
-        <div class="container"
-            style="max-width: 800px; margin: 0 auto; line-height: 1.8; color: var(--text-muted);">
-            <img src="/assets/PrestoIDE.png" alt="PrestoIDE"
-                style="max-width: 100%; display: block; margin: 0 auto 2rem; border-radius: 12px;">
-            <h2
-                style="color: var(--text-main); margin-bottom: 1rem;">Project Overview</h2>
-            <p class="tl"
-                data-ja="PrestoIDE は、Win32 APIを直接使って作ったWindows向けのIDEです。C/C++を中心に、ほかの言語もプラグインで開発できます。"
-                data-en="PrestoIDE is a Windows IDE built directly on the Win32 API. It is built around C/C++, with other languages added through plugins."
-                style="margin-bottom: 1.5rem;">PrestoIDE is a Windows IDE built directly on the Win32 API. It is built around C/C++, with other languages added through plugins.</p>
-            <h3
-                style="color: var(--text-main); margin-bottom: 0.5rem; margin-top: 1.5rem; font-size: 1.25rem;">
-                Background</h3>
-            <p class="tl"
-                data-ja="一番の理由は、JetBrains CLionが自分には重かったことです。加えて、C++（Wasm）とNode.jsを同時に開発するときに若干やりづらさがあり、CLionの機能のうち自分が使うものはそれほど多くありませんでした。"
-                data-en="The main reason was that JetBrains CLion felt heavy to me. It was also a little awkward to develop C++ (Wasm) and Node.js side by side, and I did not use that many of its features."
-                style="margin-bottom: 0.5rem;">The main reason was that JetBrains CLion felt heavy to me. It was also a little awkward to develop C++ (Wasm) and Node.js side by side, and I did not use that many of its features.</p>
-            <p class="tl"
-                data-ja="断っておくと、CLionはかなり気に入っていました。悪口を言いたいわけではありません。"
-                data-en="To be clear, I liked CLion a lot. This is not meant as a complaint about it."
-                style="margin-bottom: 1.5rem;">To be clear, I liked CLion a lot. This is not meant as a complaint about it.</p>
-            <h3
-                style="color: var(--text-main); margin-bottom: 0.5rem; margin-top: 1.5rem; font-size: 1.25rem;">
-                Technical Challenges</h3>
-            <h4 class="tl" data-ja="1. 起動を軽くする" data-en="1. Keeping startup light"
-                style="color: var(--text-main); margin-bottom: 0.5rem; margin-top: 1rem; font-size: 1.1rem;">1. Keeping startup light</h4>
-            <p class="tl"
-                data-ja="UIフレームワークを挟まずにWin32を直接叩き、いくつかのDLLは必要になるまで読み込まない遅延ロードにすることで、起動を軽くしました。実測の起動時間は中央値で約100msです。"
-                data-en="I call Win32 directly with no UI framework in between, and delay-load several DLLs until they are needed to keep startup light. Measured startup is about 100 ms (median)."
-                style="margin-bottom: 1.5rem;">I call Win32 directly with no UI framework in between, and delay-load several DLLs until they are needed to keep startup light. Measured startup is about 100 ms (median).</p>
-            <h4 class="tl" data-ja="2. プラグインのABI" data-en="2. Plugin ABI"
-                style="color: var(--text-main); margin-bottom: 0.5rem; margin-top: 1rem; font-size: 1.1rem;">2. Plugin ABI</h4>
-            <p class="tl"
-                data-ja="一番悩んだのはプラグインのABI周りです。最終的に、プラグインは本体にDLLとして読み込まず別プロセスで動かし、標準入出力のJSON-RPCでやりとりする方式にしました。本体とプラグインの間でC++のABIを合わせる必要がありません。"
-                data-en="The plugin ABI was what I struggled with most. In the end, plugins are not loaded into the editor as DLLs: they run as separate processes and talk over JSON-RPC on standard input and output, so the editor and plugins never need a matching C++ ABI."
-                style="margin-bottom: 1.5rem;">The plugin ABI was what I struggled with most. In the end, plugins are not loaded into the editor as DLLs: they run as separate processes and talk over JSON-RPC on standard input and output, so the editor and plugins never need a matching C++ ABI.</p>
-            <h4 class="tl" data-ja="3. GUIアプリの最適化" data-en="3. Optimizing a GUI application"
-                style="color: var(--text-main); margin-bottom: 0.5rem; margin-top: 1rem; font-size: 1.1rem;">3. Optimizing a GUI application</h4>
-            <p class="tl"
-                data-ja="浮動小数点演算の最適化はオーディオプラグインで散々やってきましたが、整数演算が中心のGUIアプリは勝手が違いました。アセンブリを見ただけでは良し悪しがはっきりわからず、ホットパスの特定も、浮動小数点演算のようにぱっと見で納得できるものではないので難しかったです。"
-                data-en="I had done plenty of floating-point optimization in audio plugins, but a GUI application dominated by integer work was different. Reading the assembly alone does not clearly show what is good or bad, and even finding the hot paths is nowhere near as obvious at a glance as with floating-point code."
-                style="margin-bottom: 1.5rem;">I had done plenty of floating-point optimization in audio plugins, but a GUI application dominated by integer work was different. Reading the assembly alone does not clearly show what is good or bad, and even finding the hot paths is nowhere near as obvious at a glance as with floating-point code.</p>
-            <img src="/assets/PrestoIDE_Assembly.png" alt="PrestoIDE assembly view"
-                style="max-width: 100%; display: block; margin: 0 auto 2rem; border-radius: 12px;">
-        </div>
-    </section>
-  </main>
-</BaseLayout>
+  <h2>Background</h2>
+  <p
+    class="tl"
+    data-ja="一番の理由は、JetBrains CLionが自分には重かったことです。加えて、C++（Wasm）とNode.jsを同時に開発するときに若干やりづらさがあり、CLionの機能のうち自分が使うものはそれほど多くありませんでした。"
+    data-en="The main reason was that JetBrains CLion felt heavy to me. It was also a little awkward to develop C++ (Wasm) and Node.js side by side, and I did not use that many of its features."
+  >
+    The main reason was that JetBrains CLion felt heavy to me. It was also a little awkward to develop C++ (Wasm) and Node.js side by side, and I did not use that many of its features.
+  </p>
+  <p
+    class="tl"
+    data-ja="断っておくと、CLionはかなり気に入っていました。悪口を言いたいわけではありません。"
+    data-en="To be clear, I liked CLion a lot. This is not meant as a complaint about it."
+  >
+    To be clear, I liked CLion a lot. This is not meant as a complaint about it.
+  </p>
+
+  <h2>Technical Challenges</h2>
+  <h3 class="tl" data-ja="1. 起動を軽くする" data-en="1. Keeping startup light">1. Keeping startup light</h3>
+  <p
+    class="tl"
+    data-ja="UIフレームワークを挟まずにWin32を直接叩き、いくつかのDLLは必要になるまで読み込まない遅延ロードにすることで、起動を軽くしました。実測の起動時間は中央値で約100msです。"
+    data-en="I call Win32 directly with no UI framework in between, and delay-load several DLLs until they are needed to keep startup light. Measured startup is about 100 ms (median)."
+  >
+    I call Win32 directly with no UI framework in between, and delay-load several DLLs until they are needed to keep startup light. Measured startup is about 100 ms (median).
+  </p>
+
+  <h3 class="tl" data-ja="2. プラグインのABI" data-en="2. Plugin ABI">2. Plugin ABI</h3>
+  <p
+    class="tl"
+    data-ja="一番悩んだのはプラグインのABI周りです。最終的に、プラグインは本体にDLLとして読み込まず別プロセスで動かし、標準入出力のJSON-RPCでやりとりする方式にしました。本体とプラグインの間でC++のABIを合わせる必要がありません。"
+    data-en="The plugin ABI was what I struggled with most. In the end, plugins are not loaded into the editor as DLLs: they run as separate processes and talk over JSON-RPC on standard input and output, so the editor and plugins never need a matching C++ ABI."
+  >
+    The plugin ABI was what I struggled with most. In the end, plugins are not loaded into the editor as DLLs: they run as separate processes and talk over JSON-RPC on standard input and output, so the editor and plugins never need a matching C++ ABI.
+  </p>
+
+  <h3 class="tl" data-ja="3. GUIアプリの最適化" data-en="3. Optimizing a GUI application">3. Optimizing a GUI application</h3>
+  <p
+    class="tl"
+    data-ja="浮動小数点演算の最適化はオーディオプラグインで散々やってきましたが、整数演算が中心のGUIアプリは勝手が違いました。アセンブリを見ただけでは良し悪しがはっきりわからず、ホットパスの特定も、浮動小数点演算のようにぱっと見で納得できるものではないので難しかったです。"
+    data-en="I had done plenty of floating-point optimization in audio plugins, but a GUI application dominated by integer work was different. Reading the assembly alone does not clearly show what is good or bad, and even finding the hot paths is nowhere near as obvious at a glance as with floating-point code."
+  >
+    I had done plenty of floating-point optimization in audio plugins, but a GUI application dominated by integer work was different. Reading the assembly alone does not clearly show what is good or bad, and even finding the hot paths is nowhere near as obvious at a glance as with floating-point code.
+  </p>
+  <img src="/assets/PrestoIDE_Assembly.png" alt="PrestoIDE assembly view" class="work-details-img">
+</WorkDetailLayout>
