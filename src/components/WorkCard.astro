@@ -6,7 +6,8 @@ interface Props {
 }
 
 const { work } = Astro.props;
-const { name, descJa, descEn, thumbnail, thumbnailAlt, links } = work.data;
+const { name, descJa, descEn, thumbnail, thumbnailAlt, links, category, teamName, event } = work.data;
+const isTeam = category === 'team';
 const href = `/works/${work.id}/`;
 
 const linkMeta = {
@@ -16,15 +17,24 @@ const linkMeta = {
 };
 ---
 
-<article class="card" onclick={`window.location.href='${href}'`} style="cursor: pointer;">
+<article class={isTeam ? 'card card--team' : 'card'}>
   <img src={thumbnail} alt={thumbnailAlt} class="card-img" width="600" height="400" loading="lazy">
   <div class="card-body">
-    <h3 class="card-title tl" data-ja={name} data-en={name}>{name}</h3>
+    {isTeam && (teamName || event) && (
+      <div class="card-meta-team">
+        {teamName && <span>{teamName}</span>}
+        {teamName && event && <span class="card-meta-sep" aria-hidden="true">·</span>}
+        {event && <span>{event}</span>}
+      </div>
+    )}
+    <h3 class="card-title">
+      <a href={href} class="card-title-link tl" data-ja={name} data-en={name}>{name}</a>
+    </h3>
     <p class="card-desc tl" data-ja={descJa} data-en={descEn}>{descEn}</p>
     <div class="card-links">
       {links.map((link) => (
         <a href={link.href} class="card-link" aria-label={linkMeta[link.kind].aria} target="_blank"
-          rel="noopener noreferrer" onclick="event.stopPropagation()">
+          rel="noopener noreferrer">
           {link.kind === 'github' && (
             <svg viewBox="0 0 24 24">
               <path
