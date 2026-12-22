@@ -10,6 +10,9 @@ const works = defineCollection({
   }),
   schema: z.object({
     order: z.number(),
+    category: z.enum(['solo', 'team']).default('solo'),
+    teamName: z.string().optional(),
+    event: z.string().optional(),
     name: z.string(),
     pageTitle: z.string(),
     metaDescription: z.string(),

@@ -4,7 +4,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkCard from '../components/WorkCard.astro';
 import Activity from '../components/Activity.astro';
 
-const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+const allWorks = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+const soloWorks = allWorks.filter((work) => work.data.category === 'solo');
+const teamWorks = allWorks.filter((work) => work.data.category === 'team');
 ---
 
 <BaseLayout title="wheatBread1306 | Audio Plugin Developer" description="wheatBread1306 — Audio plugin developer. C++ / JUCE.">
@@ -176,9 +178,25 @@ const works = (await getCollection('works')).sort((a, b) => a.data.order - b.dat
       <div class="container">
         <h2 class="section-title">Selected Works</h2>
 
-        <div class="works-grid">
-          {works.map((work) => <WorkCard work={work} />)}
+        <div class="works-group">
+          <div class="works-group-header">
+            <h3 class="works-group-title tl" data-ja="個人制作" data-en="Solo Projects">Solo Projects</h3>
+          </div>
+          <div class="works-grid">
+            {soloWorks.map((work) => <WorkCard work={work} />)}
+          </div>
         </div>
+
+        {teamWorks.length > 0 && (
+          <div class="works-group works-group--team">
+            <div class="works-group-header">
+              <h3 class="works-group-title tl" data-ja="チーム開発" data-en="Team Projects">Team Projects</h3>
+            </div>
+            <div class="works-grid">
+              {teamWorks.map((work) => <WorkCard work={work} />)}
+            </div>
+          </div>
+        )}
       </div>
     </section>
 
