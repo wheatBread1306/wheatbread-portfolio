@@ -19,7 +19,7 @@ const work = await getEntry('works', 'DeckFilter');
     DeckFilter is a plugin that emulates the behavior of filters found on DJ controllers. By turning a single large knob, you can achieve intuitive and dynamic filtering effects.
   </p>
 
-  <h3>Background</h3>
+  <h2>Background</h2>
   <p
     class="tl"
     data-ja="既存のDJフィルタープラグインの一部で、操作時にCPUのスパイク（負荷の急増）が発生するという声を耳にしたことが開発の第一の理由です。"
@@ -35,11 +35,11 @@ const work = await getEntry('works', 'DeckFilter');
     Additionally, I was interested in creating a plugin with a very simple and bold design, featuring just one massive knob in the center of the screen, which motivated me to start this project.
   </p>
 
-  <h3>Technical Challenges</h3>
+  <h2>Technical Challenges</h2>
 
-  <h4 class="tl" data-ja="1. 自然なフィルター挙動の再現" data-en="1. Reproducing Natural Filter Behavior">
+  <h3 class="tl" data-ja="1. 自然なフィルター挙動の再現" data-en="1. Reproducing Natural Filter Behavior">
     1. Reproducing Natural Filter Behavior
-  </h4>
+  </h3>
   <p
     class="tl"
     data-ja="DJコントローラーのフィルターを模するため、Frequency（カットオフ周波数）ノブの操作に合わせて内部で自動的にQ値（レゾナンス）が変化する仕組みを実装しました。"
@@ -55,9 +55,9 @@ const work = await getEntry('works', 'DeckFilter');
     However, simply linking the values didn't result in a musical and natural variation. It took a lot of struggle and fine-tuning to find the 'natural settings (curve)' that felt pleasing to the ear.
   </p>
 
-  <h4 class="tl" data-ja="2. 巨大なノブのUIデザイン" data-en="2. UI Design of the Giant Knob">
+  <h3 class="tl" data-ja="2. 巨大なノブのUIデザイン" data-en="2. UI Design of the Giant Knob">
     2. UI Design of the Giant Knob
-  </h4>
+  </h3>
   <p
     class="tl"
     data-ja="直感的な操作性を強調するため、画面中央に非常に巨大なノブを配置するレイアウトを採用しました。"
@@ -73,13 +73,13 @@ const work = await getEntry('works', 'DeckFilter');
     It was a challenge to adjust the details, such as textures and drop shadows, to create a design that didn't look overly stretched or unnatural even when displayed at such a large size.
   </p>
 
-  <h4
+  <h3
     class="tl"
     data-ja="3. 機能性と見た目を両立させるメーター配置"
     data-en="3. Meter Placement Balancing Functionality and Aesthetics"
   >
     3. Meter Placement Balancing Functionality and Aesthetics
-  </h4>
+  </h3>
   <p
     class="tl"
     data-ja="Colorノブとロゴセクションの間に、不自然な空白スペースが生まれてしまいました。"

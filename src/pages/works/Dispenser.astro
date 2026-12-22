@@ -19,7 +19,7 @@ const work = await getEntry('works', 'Dispenser');
     DISPENSER is a clone plugin of Kilohearts Disperser that focuses on SIMD optimization.
   </p>
 
-  <h3>Background</h3>
+  <h2>Background</h2>
   <p
     class="tl"
     data-ja="後述するように、本来SIMD化がほぼ不可能であるIIRフィルタのSIMD化手法を思いついたので、試してみたいという理由で作りました。"
@@ -28,15 +28,15 @@ const work = await getEntry('works', 'Dispenser');
     As I will explain later, I built this because I came up with a method to apply SIMD (Single Instruction, Multiple Data) processing to IIR filters—something generally considered nearly impossible—and wanted to test it out.
   </p>
 
-  <h3>Technical Challenges</h3>
+  <h2>Technical Challenges</h2>
 
-  <h4
+  <h3
     class="tl"
     data-ja="1. TPTを使用したState Variable Filterの実装"
     data-en="1. State Variable Filter implemented using Topology-Preserving Transform"
   >
     1. State Variable Filter implemented using Topology-Preserving Transform
-  </h4>
+  </h3>
   <p
     class="tl"
     data-ja="従来のBiquadフィルタで発生する変調時の不調和音や不自然な音量変化を回避するため、台形積分を用いたTPT（位相保存変換）による構造を実装しました。これにより、遅延なしフィードバックループ（Zero-Delay Feedback）を代数的に解決しています。"
@@ -52,13 +52,13 @@ const work = await getEntry('works', 'Dispenser');
     This maintained a perfectly flat amplitude response and rock-solid stability even during aggressive cutoff frequency sweeps, achieving seamless phase modulation and an authentic, musical analog response.
   </p>
 
-  <h4
+  <h3
     class="tl"
     data-ja="2. TPT SVFの実装とAVX2 SIMDによる高度な並列処理構造"
     data-en="2. TPT SVF Implementation & Advanced AVX2 SIMD Parallelization"
   >
     2. TPT SVF Implementation &amp; Advanced AVX2 SIMD Parallelization
-  </h4>
+  </h3>
   <p
     class="tl"
     data-ja="IIRフィルターの構造上、過去の出力に依存するため時間軸方向での並列化ができません。また、L/Rチャンネル並列化は非インターリーブ構造のメモリ配置においてスキャター命令（AVX2非対応）が必要となり効率的ではないため、本実装ではSIMD（YMMレジスタ: float×8）を活用し、サンプルを1つずつずらして8つのフィルターを空間的に並列演算する独自構造を構築しました。"
@@ -74,13 +74,13 @@ const work = await getEntry('works', 'Dispenser');
     This optimization achieved dramatically superior performance compared to a naive 8-filter execution. As a result, even a cascade of 8 parallel units—effectively executing 64 active filter states—runs with minimal CPU overhead in real time.
   </p>
 
-  <h4
+  <h3
     class="tl"
     data-ja="3. 独自パラメータ「Drift」によるLR非相関ステレオ効果"
     data-en="3. Stereo Uncorrelation via Proprietary 'Drift' Parameter"
   >
     3. Stereo Uncorrelation via Proprietary 'Drift' Parameter
-  </h4>
+  </h3>
   <p
     class="tl"
     data-ja="独自の「Drift」パラメータを導入し、フィルターのカットオフ周波数を動的に変化させる機能を拡張しました。左右チャンネル（L/R）それぞれに独立した変化率テーブルを持たせることで、左右の位相や周波数応答の相関を崩し（非相関化）、自然で広がりのある独特なステレオ感を創出しています。"
@@ -96,13 +96,13 @@ const work = await getEntry('works', 'Dispenser');
     Furthermore, leveraging the architecture that maintains 8 active filter states individually for both L and R channels, the coefficient calculations for all 8 filters are computed concurrently in a single batch. This achieves complex stereo modulation with minimal computational overhead.
   </p>
 
-  <h4
+  <h3
     class="tl"
     data-ja="4. サンプル単位の係数スムージングによるノイズ低減"
     data-en="4. Per-Sample Coefficient Smoothing for Artifact Reduction"
   >
     4. Per-Sample Coefficient Smoothing for Artifact Reduction
-  </h4>
+  </h3>
   <p
     class="tl"
     data-ja="オートメーションやDrift機能によってカットオフ周波数などのパラメータが変動する際、不連続な値の変化によって不快なクリックノイズやジッパーノイズが発生するという課題がありました。"
@@ -118,13 +118,13 @@ const work = await getEntry('works', 'Dispenser');
     To solve this, I incorporated a per-sample coefficient smoothing mechanism that interpolates and recalculates filter parameters at every sample. This completely eliminates audio drops and step artifacts during rapid parameter sweeps, ensuring ultra-smooth, pristine audio transitions.
   </p>
 
-  <h4
+  <h3
     class="tl"
     data-ja="5. イントリンシックを排した「コンパイラ主導」のフルベクタライズ設計"
     data-en="5. Compiler-Driven Full Vectorization: Beyond Manual Intrinsics"
   >
     5. Compiler-Driven Full Vectorization: Beyond Manual Intrinsics
-  </h4>
+  </h3>
   <p
     class="tl"
     data-ja="本プロジェクトでは、SIMD化において一般的な手動のイントリンシック命令記述をあえて行わず、コンパイラの最適化能力を100%引き出すことでフルベクタライズを実現する手法を採りました。これには、コンパイラがベクタライズを諦める理由をコードから徹底的に排除する構造設計が求められます。"

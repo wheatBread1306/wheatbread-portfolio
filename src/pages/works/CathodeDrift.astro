@@ -26,7 +26,7 @@ const work = await getEntry('works', 'CathodeDrift');
     It's perfect for simple yet aggressive sound design, bringing unpredictable variations to the stereo image.
   </p>
 
-  <h3>Background</h3>
+  <h2>Background</h2>
   <p
     class="tl"
     data-ja="L/Rで逆方向のDCオフセットをかけてステレオを広げる手法を手軽に使いたいと考えたのがきっかけです。既存の安価なプラグインではL/RのDCオフセットを個別に設定できず、FLStudio付属のPatcherでフリーウェアを組み合わせようとしたところクラッシュしてしまったため、自作することにしました。また、同様の機能を持つ高価なプラグインはアナログ風メーターで視認性が低く、DCカット用HPFも40Hzまでしか対応していなかったため、デジタルメーターと5Hzからのカットオフ選択を実装しました。"
@@ -35,15 +35,15 @@ const work = await getEntry('works', 'CathodeDrift');
     This plugin started from a desire to easily apply opposing DC offsets to the L/R channels as a way to widen the stereo image. Affordable plugins didn't allow independent L/R DC offset control, and attempts to combine freeware tools in FLStudio's Patcher resulted in crashes, which led me to build my own. Existing high-end options with similar functionality had analog-style meters that were hard to read, and their DC-cut HPFs only reached down to 40Hz—so I implemented digital metering and a cutoff selection starting from 5Hz.
   </p>
 
-  <h3>Technical Challenges</h3>
+  <h2>Technical Challenges</h2>
 
-  <h4
+  <h3
     class="tl"
     data-ja="1. パッチ読み込み時のパラメータリンク処理の競合回避"
     data-en="1. Avoiding Parameter Linking Conflicts During Patch Loading"
   >
     1. Avoiding Parameter Linking Conflicts During Patch Loading
-  </h4>
+  </h3>
   <p
     class="tl"
     data-ja="左右のパラメータを連動させる「リンクモード」を実装した結果、パッチ（プリセット）読み込み時に問題が発生しました。読み込み途中で片方のノブの値が更新された瞬間、リンク機能が意図せず発動してしまい、もう片方の正しい設定値が上書きされてしまうという挙動でした。"
@@ -59,13 +59,13 @@ const work = await getEntry('works', 'CathodeDrift');
     I implemented an internal flag to temporarily bypass (disable) the parameter linking process exclusively during the patch data loading sequence. This successfully balanced the convenience of the link function with accurate state restoration.
   </p>
 
-  <h4
+  <h3
     class="tl"
     data-ja="2. Projucerでのバイナリデータ組み込み（XMLパース問題）の解消"
     data-en="2. Resolving Binary Data Embedding Issues in Projucer (XML Parsing Problem)"
   >
     2. Resolving Binary Data Embedding Issues in Projucer (XML Parsing Problem)
-  </h4>
+  </h3>
   <p
     class="tl"
     data-ja="getStateInformation 関数を用いて生成したプリセットのXMLファイルを、Projucerの「BinaryData」として組み込もうとした際に読み込みエラーが発生しました。本来は長いデータであるはずが、ファイル内の終端文字（またはそれに準ずる文字）の影響でテキストデータとして誤認・パースされ、最初の数文字で読み込みが打ち切られてしまう現象でした。"
@@ -81,13 +81,13 @@ const work = await getEntry('works', 'CathodeDrift');
     I changed the extension of the preset file from .xml to a format recognized as binary data (such as .dat or .bin). This prevented Projucer from interpreting it as text and allowed the data to be successfully embedded into the app as complete binary without any loss.
   </p>
 
-  <h4
+  <h3
     class="tl"
     data-ja="3. Info画面表示時のGUIスレッド停止（フリーズ）の解消"
     data-en="3. Resolving GUI Thread Freezing When Displaying the Info Screen"
   >
     3. Resolving GUI Thread Freezing When Displaying the Info Screen
-  </h4>
+  </h3>
   <p
     class="tl"
     data-ja="プラグインの「Info（情報）」ボタンを押した際、初期実装ではJUCE標準のAlertWindow（アラートポップアップ）を使用していました。しかし、OSネイティブのウィンドウ生成に伴うリアルタイムなメモリ確保（new/delete）が原因で、呼び出し時にGUIスレッドが1秒ほどブロックしてしまい、操作感が著しく損なわれていました。"
@@ -103,13 +103,13 @@ const work = await getEntry('works', 'CathodeDrift');
     I discarded the approach of generating a popup window each time. Instead, I changed to a method where a Component for the Info screen is drawn and placed within the plugin's interface in advance, and its visibility is simply toggled using setVisible(bool) in response to button clicks. As a result, the thread blocking was eliminated, achieving smooth UI responsiveness.
   </p>
 
-  <h4
+  <h3
     class="tl"
     data-ja="4. CPU・コンパイラフレンドリーなDSPループの最適化"
     data-en="4. Optimizing for a CPU/Compiler-Friendly DSP Loop"
   >
     4. Optimizing for a CPU/Compiler-Friendly DSP Loop
-  </h4>
+  </h3>
   <p
     class="tl"
     data-ja="オーディオ信号を処理する最深部のサンプルごとのループ（processBlock内のループ等）において、極力 if 文などの条件分岐を排除したコード設計を徹底しました。"

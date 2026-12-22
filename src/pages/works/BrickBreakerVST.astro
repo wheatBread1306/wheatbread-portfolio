@@ -20,7 +20,7 @@ const work = await getEntry('works', 'BrickBreakerVST');
     This project is a VST3 plugin developed using the JUCE framework. It allows you to play a Breakout-style game directly within your DAW, controlling the paddle using the pitch bend wheel on a MIDI keyboard.
   </p>
 
-  <h3>Background</h3>
+  <h2>Background</h2>
   <p
     class="tl"
     data-ja="MIDIキーボードを買ったもののあまり活用できておらず、何か面白い使い道はないかと考えた結果、このプラグインを作成しました。ちなみに、ブロック崩しゲーム自体は、以前大学の授業でProcessingを用いて作成した経験がありました。"
@@ -29,7 +29,7 @@ const work = await getEntry('works', 'BrickBreakerVST');
     I bought a MIDI keyboard but wasn't using it much, so I started this project looking for an interesting way to utilize it. Incidentally, I had previously created a Breakout-style game using Processing in a university class.
   </p>
 
-  <h3>Technical Challenges</h3>
+  <h2>Technical Challenges</h2>
   <p
     class="tl"
     data-ja="開発の初期版ではオーディオ処理スレッドである processBlock 内で juce::ScopedLock を記述していましたが、オーディオ処理をブロックしてしまう危険性に気づき、std::atomic と std::shared_ptr を用いてロックフリーな設計に書き換えました。"

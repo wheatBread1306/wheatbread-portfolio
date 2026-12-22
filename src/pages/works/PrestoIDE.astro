@@ -21,7 +21,7 @@ const work = await getEntry('works', 'PrestoIDE');
     PrestoIDE is a Windows IDE built directly on the Win32 API. It is built around C/C++, with other languages added through plugins.
   </p>
 
-  <h3>Background</h3>
+  <h2>Background</h2>
   <p
     class="tl"
     data-ja="一番の理由は、JetBrains CLionが自分には重かったことです。加えて、C++（Wasm）とNode.jsを同時に開発するときに若干やりづらさがあり、CLionの機能のうち自分が使うものはそれほど多くありませんでした。"
@@ -37,8 +37,8 @@ const work = await getEntry('works', 'PrestoIDE');
     To be clear, I liked CLion a lot. This is not meant as a complaint about it.
   </p>
 
-  <h3>Technical Challenges</h3>
-  <h4 class="tl" data-ja="1. 起動を軽くする" data-en="1. Keeping startup light">1. Keeping startup light</h4>
+  <h2>Technical Challenges</h2>
+  <h3 class="tl" data-ja="1. 起動を軽くする" data-en="1. Keeping startup light">1. Keeping startup light</h3>
   <p
     class="tl"
     data-ja="UIフレームワークを挟まずにWin32を直接叩き、いくつかのDLLは必要になるまで読み込まない遅延ロードにすることで、起動を軽くしました。実測の起動時間は中央値で約100msです。"
@@ -47,7 +47,7 @@ const work = await getEntry('works', 'PrestoIDE');
     I call Win32 directly with no UI framework in between, and delay-load several DLLs until they are needed to keep startup light. Measured startup is about 100 ms (median).
   </p>
 
-  <h4 class="tl" data-ja="2. プラグインのABI" data-en="2. Plugin ABI">2. Plugin ABI</h4>
+  <h3 class="tl" data-ja="2. プラグインのABI" data-en="2. Plugin ABI">2. Plugin ABI</h3>
   <p
     class="tl"
     data-ja="一番悩んだのはプラグインのABI周りです。最終的に、プラグインは本体にDLLとして読み込まず別プロセスで動かし、標準入出力のJSON-RPCでやりとりする方式にしました。本体とプラグインの間でC++のABIを合わせる必要がありません。"
@@ -56,7 +56,7 @@ const work = await getEntry('works', 'PrestoIDE');
     The plugin ABI was what I struggled with most. In the end, plugins are not loaded into the editor as DLLs: they run as separate processes and talk over JSON-RPC on standard input and output, so the editor and plugins never need a matching C++ ABI.
   </p>
 
-  <h4 class="tl" data-ja="3. GUIアプリの最適化" data-en="3. Optimizing a GUI application">3. Optimizing a GUI application</h4>
+  <h3 class="tl" data-ja="3. GUIアプリの最適化" data-en="3. Optimizing a GUI application">3. Optimizing a GUI application</h3>
   <p
     class="tl"
     data-ja="浮動小数点演算の最適化はオーディオプラグインで散々やってきましたが、整数演算が中心のGUIアプリは勝手が違いました。アセンブリを見ただけでは良し悪しがはっきりわからず、ホットパスの特定も、浮動小数点演算のようにぱっと見で納得できるものではないので難しかったです。"
