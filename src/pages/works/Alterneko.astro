@@ -1,0 +1,21 @@
+---
+import { getEntry } from 'astro:content';
+import WorkDetailLayout from '../../layouts/WorkDetailLayout.astro';
+
+const work = await getEntry('works', 'Alterneko');
+---
+
+<WorkDetailLayout
+  work={work}
+  heroDescJa="いつもの AI に、まだ知らない世界との出会いを。"
+  heroDescEn="Introducing your everyday AI to a world it has yet to discover."
+>
+  <h2>Project Overview</h2>
+  <p
+    class="tl"
+    data-ja="詳細ページは現在準備中です。"
+    data-en="Detailed documentation for this project is currently being prepared."
+  >
+    Detailed documentation for this project is currently being prepared.
+  </p>
+</WorkDetailLayout>
