@@ -1,5 +1,5 @@
 {
-  "total": 2712,
+  "total": 2741,
   "weeks": [
     [
       {
@@ -1921,15 +1921,25 @@
       },
       {
         "date": "2026-12-19",
-        "count": 10,
+        "count": 11,
         "level": 1
       }
     ],
     [
       {
         "date": "2026-12-20",
-        "count": 3,
+        "count": 30,
+        "level": 2
+      },
+      {
+        "date": "2026-12-21",
+        "count": 1,
         "level": 1
+      },
+      {
+        "date": "2026-12-22",
+        "count": 0,
+        "level": 0
       }
     ]
   ],
@@ -1937,10 +1947,10 @@
     {
       "kind": "release",
       "name": "PrestoIDE",
-      "tag": "v0.6.0",
-      "date": "2026-12-18T09:21:10Z",
-      "description": "Release 0.6.0",
-      "url": "https://github.com/wheatBread1306/PrestoIDE/releases/tag/v0.6.0"
+      "tag": "v0.7.0",
+      "date": "2026-12-20T07:48:47Z",
+      "description": "Release 0.7.0",
+      "url": "https://github.com/wheatBread1306/PrestoIDE/releases/tag/v0.7.0"
     },
     {
       "kind": "release",
