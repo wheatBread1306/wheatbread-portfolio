@@ -1,5 +1,5 @@
 {
-  "total": 2834,
+  "total": 2867,
   "weeks": [
     [
       {
@@ -1958,35 +1958,35 @@
       },
       {
         "date": "2026-12-26",
-        "count": 2,
-        "level": 1
+        "count": 35,
+        "level": 2
       }
     ]
   ],
   "items": [
     {
       "kind": "release",
-      "name": "PrestoIDE",
-      "tag": "v0.7.0",
-      "date": "2026-12-20T07:48:47Z",
-      "description": "Release 0.7.0",
-      "url": "https://github.com/wheatBread1306/PrestoIDE/releases/tag/v0.7.0"
-    },
-    {
-      "kind": "release",
-      "name": "juce-webgpu",
-      "tag": "v0.1.2",
-      "date": "2026-11-30T00:28:10Z",
-      "description": "WebGPU wrapper for JUCE framework",
-      "url": "https://github.com/wheatBread1306/juce-webgpu/releases/tag/v0.1.2"
-    },
-    {
-      "kind": "release",
       "name": "Dispenser",
-      "tag": "v1.0.0",
-      "date": "2026-08-28T19:31:50Z",
-      "description": "Phaser Disperser Plugin. Up to eight cascaded filter modules can be stacked, resulting in a total of up to 64 cascade...",
-      "url": "https://github.com/wheatBread1306/Dispenser/releases/tag/v1.0.0"
+      "tag": "v1.1.0",
+      "date": "2026-12-26T22:17:00Z",
+      "description": "High Frequency settings sound different from v1.0.0: the filters now sit at the set frequency (at 48 kHz, 20 kHz used...",
+      "url": "https://github.com/wheatBread1306/Dispenser/releases/tag/v1.1.0"
+    },
+    {
+      "kind": "release",
+      "name": "Lodestone",
+      "tag": "v1.0.2",
+      "date": "2026-12-26T20:35:14Z",
+      "description": "Spectral pitch-correction audio plugin. Moves each partial to the nearest note of a key or held MIDI notes.",
+      "url": "https://github.com/wheatBread1306/Lodestone/releases/tag/v1.0.2"
+    },
+    {
+      "kind": "release",
+      "name": "PrestoIDE",
+      "tag": "v0.8.1",
+      "date": "2026-12-26T20:18:52Z",
+      "description": "Release 0.8.1",
+      "url": "https://github.com/wheatBread1306/PrestoIDE/releases/tag/v0.8.1"
     }
   ]
 }
