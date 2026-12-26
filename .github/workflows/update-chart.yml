@@ -33,6 +33,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes in activity"
           else
-            git commit -m "chore: update github activity [skip ci]"
+            git commit -m "chore: update github activity"
             git push
           fi
