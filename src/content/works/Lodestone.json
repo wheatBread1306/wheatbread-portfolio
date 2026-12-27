@@ -1,0 +1,15 @@
+{
+  "order": 0,
+  "category": "solo",
+  "name": "Lodestone",
+  "pageTitle": "Lodestone",
+  "metaDescription": "Lodestone is a spectral audio plugin. It splits audio into partials with an FFT and snaps each partial to the nearest note of a key or held MIDI notes, alongside per-bin Gate, Compressor, and Saturator stages.",
+  "descJa": "FFTで各パーシャルをキーやMIDIノートに吸着させるスペクトラルプラグイン。",
+  "descEn": "A spectral plugin that snaps each partial to a key or held MIDI notes via FFT.",
+  "thumbnail": "/assets/Lodestone.png",
+  "thumbnailAlt": "Lodestone Snap page",
+  "links": [
+    { "kind": "github", "href": "https://github.com/wheatBread1306/Lodestone" },
+    { "kind": "releases", "href": "https://github.com/wheatBread1306/Lodestone/releases" }
+  ]
+}

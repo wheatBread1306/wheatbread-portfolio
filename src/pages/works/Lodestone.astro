@@ -1,0 +1,31 @@
+---
+import { getEntry } from 'astro:content';
+import WorkDetailLayout from '../../layouts/WorkDetailLayout.astro';
+
+const work = await getEntry('works', 'Lodestone');
+---
+
+<WorkDetailLayout
+  work={work}
+  heroDescJa="FFTで各パーシャルをキーやMIDIノートへ吸着させるスペクトラルプラグイン。"
+  heroDescEn="A spectral plugin that snaps each partial to the nearest note of a key or held MIDI notes."
+  detailImages={[
+    { src: '/assets/Lodestone.png', alt: 'Lodestone Snap page' },
+    { src: '/assets/Lodestone-tone.png', alt: 'Lodestone Tone page' },
+  ]}
+>
+  <h2>Project Overview</h2>
+  <p
+    class="tl"
+    data-ja="Lodestone は、FFTで入力をパーシャルに分解し、各パーシャルを指定したキーまたは押さえているMIDIノートのうち最も近い音高へ移動させるスペクトラルプラグインです。和音の構成音ごとに異なる量だけ補正でき、同じFFTフレーム内で Gate / Compressor / Saturator も周波数ビン単位で動作します。"
+    data-en="Lodestone is a spectral plugin that splits the input into partials with an FFT and moves each partial to the nearest note of a key or held MIDI notes. The notes of a chord can move by different amounts, and a Gate, Compressor, and Saturator run in the same FFT per frequency bin."
+  >
+    Lodestone is a spectral plugin that splits the input into partials with an FFT and moves each partial to the nearest note of a key or held MIDI notes. The notes of a chord can move by different amounts, and a Gate, Compressor, and Saturator run in the same FFT per frequency bin.
+  </p>
+
+  <h2>Background</h2>
+  <p class="tl" data-ja="" data-en=""></p>
+
+  <h2>Technical Challenges</h2>
+  <p class="tl" data-ja="" data-en=""></p>
+</WorkDetailLayout>
