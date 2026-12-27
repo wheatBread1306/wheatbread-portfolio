@@ -1,0 +1,106 @@
+---
+import { getEntry } from 'astro:content';
+import WorkDetailLayout from '../../layouts/WorkDetailLayout.astro';
+
+const work = await getEntry('works', 'Lodestone');
+---
+
+<WorkDetailLayout
+  work={work}
+  heroDescJa="FFTで各パーシャルをキーやMIDIノートへ吸着させるスペクトラルプラグイン。"
+  heroDescEn="A spectral plugin that snaps each partial to the nearest note of a key or held MIDI notes."
+  detailImages={[
+    { src: '/assets/Lodestone.png', alt: 'Lodestone Snap page' },
+    { src: '/assets/Lodestone-tone.png', alt: 'Lodestone Tone page' },
+  ]}
+>
+  <h2>Project Overview</h2>
+  <p
+    class="tl"
+    data-ja="Lodestone は、FFTで入力をパーシャルに分解し、各パーシャルを指定したキーまたは押さえているMIDIノートのうち最も近い音高へ移動させるスペクトラルプラグインです。和音の各構成音はそれぞれの最も近い音へ個別に寄り、同じFFTフレーム内で Gate / Compressor / Saturator も周波数ビン単位で動作します。"
+    data-en="Lodestone is a spectral plugin that splits the input into partials with an FFT and moves each partial to the nearest note of a key or held MIDI notes. Each note of a chord moves individually to its own nearest target, and a Gate, Compressor, and Saturator run in the same FFT per frequency bin."
+  >
+    Lodestone is a spectral plugin that splits the input into partials with an FFT and moves each partial to the nearest note of a key or held MIDI notes. Each note of a chord moves individually to its own nearest target, and a Gate, Compressor, and Saturator run in the same FFT per frequency bin.
+  </p>
+
+  <h2>Background</h2>
+  <p
+    class="tl"
+    data-ja="少し前に書いたFFT関連のコードを使わずに放置しており、そのままにしておくのももったいないので、1つのプラグインにしようと思ったのがきっかけです。"
+    data-en="I had some FFT-related code sitting around unused from a while back, and I wanted to turn it into a plugin instead of leaving it unused."
+  >
+    I had some FFT-related code sitting around unused from a while back, and I wanted to turn it into a plugin instead of leaving it unused.
+  </p>
+  <p
+    class="tl"
+    data-ja="眠っていたFFTのコードを集めて、ピッチをキーやMIDIノートに吸着させる処理に加えて、同じFFT内で Gate / Compressor / Saturator までまとめて扱える形に組み直しました。"
+    data-en="I gathered those unused FFT pieces and reworked them into a single plugin that snaps partials to a key or MIDI notes while also running Gate, Compressor, and Saturator stages in the same FFT."
+  >
+    I gathered those unused FFT pieces and reworked them into a single plugin that snaps partials to a key or MIDI notes while also running Gate, Compressor, and Saturator stages in the same FFT.
+  </p>
+
+  <h2>Technical Challenges</h2>
+
+  <h3
+    class="tl"
+    data-ja="1. 分析長と出力長を分離した低遅延 FFT（Live モード）"
+    data-en="1. Low-Latency FFT by Separating Analysis and Synthesis Lengths (Live Mode)"
+  >
+    1. Low-Latency FFT by Separating Analysis and Synthesis Lengths (Live Mode)
+  </h3>
+  <p
+    class="tl"
+    data-ja="FFTの遅延は、1つのフレームが出力に書き込む長さで決まります。Overlap-Add では重なる最後のフレームを処理し終えて初めて出力が確定するためです。48 kHz時のHQモードは4096サンプルを分析し、4096サンプル全体を出力に重ねるので（ホップ長1024）、遅延も4096サンプル（約85 ms）になります。"
+    data-en="FFT latency is determined by how many samples each frame writes to the output, because overlap-add finalizes a sample only after the last overlapping frame finishes. At 48 kHz, HQ analyzes 4096 samples and writes all 4096 to the output (hop 1024), so latency is 4096 samples (~85 ms)."
+  >
+    FFT latency is determined by how many samples each frame writes to the output, because overlap-add finalizes a sample only after the last overlapping frame finishes. At 48 kHz, HQ analyzes 4096 samples and writes all 4096 to the output (hop 1024), so latency is 4096 samples (~85 ms).
+  </p>
+  <p
+    class="tl"
+    data-ja="Liveモードでは分析長を4096のままにし、出力に使う長さだけ最新の512サンプルに削りました（ホップ長128）。古い3584サンプルは音程判別にだけ回します。過去の音はすでにあるので遅延は増えず、合計512サンプル（約10.7 ms）まで落ちます。"
+    data-en="In Live mode, analysis stays at 4096 samples while only the newest 512 go to the output (hop 128). The older 3584 samples are used only for pitch analysis, so latency drops to 512 samples (~10.7 ms)."
+  >
+    In Live mode, analysis stays at 4096 samples while only the newest 512 go to the output (hop 128). The older 3584 samples are used only for pitch analysis, so latency drops to 512 samples (~10.7 ms).
+  </p>
+  <p
+    class="tl"
+    data-ja="左右対称な窓だと最新のサンプルがほぼ0に絞られるので、分析と出力で窓を両方変えています。分析窓はゆっくり立ち上がって末尾256サンプルで急に落とす非対称な形にし、出力窓は末尾512サンプル以外を0にしました。掛け合わせると512サンプルの山になり、128ずつずらして重ねると元の音量に戻ります。"
+    data-en="A symmetric window kills the newest samples, so I replaced both windows. The analysis window rises slowly and drops steeply over the final 256 samples; the synthesis window is zero except for the final 512. Multiplied together, they form a 512-sample envelope that sums back to unity gain at a hop of 128."
+  >
+    A symmetric window kills the newest samples, so I replaced both windows. The analysis window rises slowly and drops steeply over the final 256 samples; the synthesis window is zero except for the final 512. Multiplied together, they form a 512-sample envelope that sums back to unity gain at a hop of 128.
+  </p>
+  <p
+    class="tl"
+    data-ja="その分、ホップが1/8なのでFFT回数は8倍になります。急に落とす窓は近い周波数を分けにくくなり、分析範囲の大半が過去の音なので、音程が変わった直後は前の音の影響が残ります。縮んだのは出力までの時間だけです。"
+    data-en="The catch: cutting the hop to 1/8 runs 8× as many FFTs, the steep trailing edge blurs nearby frequencies, and because most of the analysis range is past audio, rapid pitch changes briefly carry over the previous pitch. Only output latency gets shorter."
+  >
+    The catch: cutting the hop to 1/8 runs 8× as many FFTs, the steep trailing edge blurs nearby frequencies, and because most of the analysis range is past audio, rapid pitch changes briefly carry over the previous pitch. Only output latency gets shorter.
+  </p>
+
+  <h3
+    class="tl"
+    data-ja="2. WebGPU（WGSL）によるアナライザ描画"
+    data-en="2. Analyzer Rendering With WebGPU (WGSL)"
+  >
+    2. Analyzer Rendering With WebGPU (WGSL)
+  </h3>
+  <p>
+    <span
+      class="tl"
+      data-ja="macOS で OpenGL が非推奨になっていて使っていく気になれないので、アナライザ描画を速くする目的で "
+      data-en="OpenGL is deprecated on macOS and I did not want to build on it, so I sped up analyzer rendering with "
+    >
+      OpenGL is deprecated on macOS and I did not want to build on it, so I sped up analyzer rendering with{' '}
+    </span><a
+      href="https://github.com/wheatBread1306/juce-webgpu"
+      target="_blank"
+      rel="noopener noreferrer"
+    >juce-webgpu</a><span
+      class="tl"
+      data-ja=" を参照して JUCE 上で WGSL を動かしました。CPU 側の計算とはメモリモデルが別物なので、そこを理解するのに手こずりました。"
+      data-en=" to run WGSL inside JUCE. The memory model is completely different from regular CPU code, and getting used to it was rough."
+    >
+      {' '}to run WGSL inside JUCE. The memory model is completely different from regular CPU code, and getting used to it was rough.
+    </span>
+  </p>
+</WorkDetailLayout>

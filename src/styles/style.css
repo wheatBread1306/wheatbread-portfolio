@@ -629,6 +629,23 @@ section {
   max-width: 50%;
 }
 
+.work-details-img-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.work-details-img-row .work-details-img {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .work-details-img-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 .work-details-content h2 {
   color: var(--text-main);
   margin-top: 2rem;

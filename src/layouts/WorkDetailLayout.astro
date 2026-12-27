@@ -7,6 +7,11 @@ interface ExtraLink {
   href: string;
 }
 
+interface DetailImage {
+  src: string;
+  alt: string;
+}
+
 interface Props {
   work: CollectionEntry<'works'>;
   heroDescJa: string;
@@ -14,6 +19,7 @@ interface Props {
   detailImage?: string;
   detailImageAlt?: string;
   detailImageCompact?: boolean;
+  detailImages?: DetailImage[];
   extraLinks?: ExtraLink[];
 }
 
@@ -24,6 +30,7 @@ const {
   detailImage = work.data.thumbnail,
   detailImageAlt = work.data.pageTitle,
   detailImageCompact = true,
+  detailImages,
   extraLinks = [],
 } = Astro.props;
 
@@ -122,11 +129,19 @@ const linkLabels = {
 
     <section id="details" class="work-details">
       <div class="container work-details-content">
-        <img
-          src={detailImage}
-          alt={detailImageAlt}
-          class={detailImageCompact ? 'work-details-img work-details-img--compact' : 'work-details-img'}
-        >
+        {detailImages && detailImages.length > 0 ? (
+          <div class="work-details-img-row">
+            {detailImages.map((img) => (
+              <img src={img.src} alt={img.alt} class="work-details-img" />
+            ))}
+          </div>
+        ) : (
+          <img
+            src={detailImage}
+            alt={detailImageAlt}
+            class={detailImageCompact ? 'work-details-img work-details-img--compact' : 'work-details-img'}
+          >
+        )}
         <slot />
       </div>
     </section>
