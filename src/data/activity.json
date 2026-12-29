@@ -1,5 +1,5 @@
 {
-  "total": 3112,
+  "total": 3116,
   "weeks": [
     [
       {
@@ -1935,10 +1935,23 @@
         "date": "2026-12-28",
         "count": 0,
         "level": 0
+      },
+      {
+        "date": "2026-12-29",
+        "count": 4,
+        "level": 1
       }
     ]
   ],
   "items": [
+    {
+      "kind": "release",
+      "name": "Lodestone",
+      "tag": "v1.1.0",
+      "date": "2026-12-28T18:58:24Z",
+      "description": "Delta is now part of the sound",
+      "url": "https://github.com/wheatBread1306/Lodestone/releases/tag/v1.1.0"
+    },
     {
       "kind": "release",
       "name": "Dispenser",
@@ -1946,14 +1959,6 @@
       "date": "2026-12-26T22:17:00Z",
       "description": "High Frequency settings sound different from v1.0.0: the filters now sit at the set frequency (at 48 kHz, 20 kHz used...",
       "url": "https://github.com/wheatBread1306/Dispenser/releases/tag/v1.1.0"
-    },
-    {
-      "kind": "release",
-      "name": "Lodestone",
-      "tag": "v1.0.2",
-      "date": "2026-12-26T20:35:14Z",
-      "description": "Spectral pitch-correction audio plugin. Moves each partial to the nearest note of a key or held MIDI notes.",
-      "url": "https://github.com/wheatBread1306/Lodestone/releases/tag/v1.0.2"
     },
     {
       "kind": "release",
